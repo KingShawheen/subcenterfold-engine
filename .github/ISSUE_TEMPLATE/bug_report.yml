@@ -1,0 +1,21 @@
+name: DSP / Pipeline Bug Report
+description: Report audio glitches, false MIDI triggers, phase issues, or CLI errors.
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      placeholder: Describe the glitch, misfire, or crash.
+    validations:
+      required: true
+  - type: input
+    id: rig
+    attributes:
+      label: Host, OS & Mic Setup
+      placeholder: "e.g., Ableton Live 12, macOS Apple Silicon, Shure MV7+ (Manual, DSP off, 48kHz/24-bit)"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction & Confidence / Audit Output
+      placeholder: Paste CLI command, OSC trace, or LUFS/phase audit excerpt.

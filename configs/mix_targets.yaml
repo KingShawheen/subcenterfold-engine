@@ -1,0 +1,14 @@
+# Conservative Milestone 1 mix-audit targets.
+# Numeric loudness values are placeholders until Milestone 4 measurement.
+integrated_lufs_target: -14.0
+integrated_lufs_tolerance: 1.0
+true_peak_dbtp_max: -1.0
+crest_factor_db_min: 8.0
+stereo_correlation_min: 0.0
+sub_band_hz_min: 30
+sub_band_hz_max: 90
+plosive_band_hz_min: 20
+plosive_band_hz_max: 80
+dry_vocal_is_phase_reference: true
+hard_quantize_default: false
+auto_tune_default: false

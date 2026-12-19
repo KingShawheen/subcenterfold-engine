@@ -1,0 +1,16 @@
+name: Beatbox Articulation / Layer Request
+description: Propose a new vocal class, fallback rule, or parallel synth/sub bus behavior.
+labels: ["enhancement", "beatbox-ml"]
+body:
+  - type: textarea
+    id: articulation
+    attributes:
+      label: Articulation or Musical Role
+      placeholder: "e.g., inward K snare, vocal bass hum glide, lip-roll ghost layer"
+    validations:
+      required: true
+  - type: textarea
+    id: fallback
+    attributes:
+      label: Expected Dry Fallback Behavior
+      placeholder: What should happen when classifier confidence is below threshold?

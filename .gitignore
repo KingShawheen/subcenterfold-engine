@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SUBCENTERFOLD / centerfold-audio
+.venv/
+venv/
+*.wav
+*.aif
+*.aiff
+runs/
+models/
+data/
+.DS_Store
+
