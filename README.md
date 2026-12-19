@@ -1,2 +1,7 @@
 # subcenterfold-engine
 Real-time and post-take beatbox-to-production engine for Ableton Live 12 &amp; Max for Live: keep dry vocal transients centerfold while layering phase-aligned sub-bass, MIDI extraction, and automated mix audits.
+
+Centerfold Sub (centerfold-audio) is an open-source audio engineering and AI-orchestration toolkit built for beatboxers, vocalists, and producers who want studio-grade low end without losing human pocket. Unlike rigid vocal-to-MIDI triggers that flatten wild articulations into stock hits, it uses a two-speed architecture:
+​Live / Low-Latency Lane (Max for Live + DSP): Handles transient gating, envelope following, pitch/F0 tracking, and OSC/MIDI routing to Drum Racks and synths with zero LLM dependency in the audio callback.
+​Deep / Post-Take Lane (Python + Watch Folder): Runs confidence-gated beatbox articulation classification (with a dry passthrough fallback on uncertain hits), multi-lane .mid export, transient/harmonic stem prep, and LUFS/phase/crest-factor mix audits.
+​Centerfold Bus Philosophy: Keeps un-quantized vocal takes front and center while reinforcing kicks, sub-bass (30–90 Hz), and harmonic beds cleanly—designed to be benchmarked across coding agents (Antigravity/Gemini, Grok Build, etc.) via reproducible specs and tests.
