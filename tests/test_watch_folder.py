@@ -12,6 +12,9 @@ def test_inspect_does_not_mutate_source_wav(sine_wav: Path) -> None:
     before = sine_wav.read_bytes()
     manifest = inspect_wav(sine_wav, session_id="take")
     assert sine_wav.read_bytes() == before
+    assert manifest.raw_wav == "take.wav"
+    assert "/" not in manifest.raw_wav
+    assert "\\" not in manifest.raw_wav
     assert manifest.sample_rate_hz == 48000
     assert manifest.channels == 1
     assert manifest.clipped is False
@@ -29,7 +32,11 @@ def test_watch_folder_writes_reports_and_keeps_source(sine_wav: Path, tmp_path: 
     assert (session_dir / "stems").is_dir()
     assert (session_dir / "midi").is_dir()
     assert (session_dir / "mixes").is_dir()
-    assert (session_dir / "reports" / "session.json").is_file()
+    manifest_path = session_dir / "reports" / "session.json"
+    assert manifest_path.is_file()
+    manifest_text = manifest_path.read_text(encoding="utf-8")
+    assert str(tmp_path) not in manifest_text
+    assert str(sine_wav.resolve()) not in manifest_text
     assert raw_dry.read_bytes() == before
 
 

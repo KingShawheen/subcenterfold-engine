@@ -26,7 +26,7 @@ def inspect_wav(wav_path: Path, session_id: str) -> SessionManifest:
     peak_dbfs = float(20.0 * np.log10(max(peak, 1e-12)))
     return SessionManifest(
         session_id=session_id,
-        raw_wav=str(wav_path.resolve()),
+        raw_wav=wav_path.name,
         sample_rate_hz=int(sr),
         channels=int(data.shape[1]),
         peak_dbfs=peak_dbfs,
