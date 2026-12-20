@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+from tests.synth import decaying_tone
 from worker.config import load_mix_targets
 from worker.dsp.phase_align import align_sub_to_kick, check_phase_against_dry
 
@@ -44,7 +45,23 @@ def test_phase_check_does_not_mutate_inputs() -> None:
     np.testing.assert_array_equal(candidate, cand_before)
 
 
-def test_alignment_dsp_is_milestone_4_stub() -> None:
-    dry = np.zeros(8)
-    with pytest.raises(NotImplementedError, match="Milestone 4"):
-        align_sub_to_kick(dry, dry)
+def test_align_sub_to_kick_corrects_inverted_polarity() -> None:
+    dry = decaying_tone(70.0, 0.12, peak=0.4)
+    sub = -dry
+    dry_before = dry.copy()
+    sub_before = sub.copy()
+    result = align_sub_to_kick(dry, sub)
+    assert result.dry_is_reference is True
+    assert result.inverted is True
+    assert result.aligned is True
+    assert result.correlation > 0.9
+    np.testing.assert_array_equal(dry, dry_before)
+    np.testing.assert_array_equal(sub, sub_before)
+
+
+def test_align_sub_to_kick_recovers_delay() -> None:
+    dry = decaying_tone(70.0, 0.12, peak=0.4)
+    delayed = np.concatenate([np.zeros(48), dry[:-48]])
+    result = align_sub_to_kick(dry, delayed)
+    assert result.aligned is True
+    assert abs(result.delay_samples + 48) <= 2

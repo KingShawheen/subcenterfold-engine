@@ -15,15 +15,6 @@ from worker.paths import ensure_derived_dirs
 from worker.process import process_session
 
 
-def _later(milestone: str, feature: str, fn, *args) -> int:
-    try:
-        fn(*args)
-    except NotImplementedError as exc:
-        print(f"{feature} is reserved for {milestone}: {exc}")
-        return 2
-    return 0
-
-
 def cmd_record_prep(args: argparse.Namespace) -> int:
     wav_path = Path(args.wav)
     session_dir = Path(args.session_dir)
@@ -60,12 +51,12 @@ def cmd_process(args: argparse.Namespace) -> int:
 
 def cmd_audit(args: argparse.Namespace) -> int:
     session_dir = Path(args.session_dir)
-
-    def _audit() -> None:
-        audit_session(session_dir)
-        propose_mix_patch(session_dir)
-
-    return _later("Milestone 4", "audit", _audit)
+    audit_session(session_dir)
+    propose_mix_patch(session_dir)
+    print("reports/mix_audit.json")
+    print("reports/plosive_report.json")
+    print("reports/mix_targets.patch.json")
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -97,7 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     process.add_argument("session_dir")
     process.set_defaults(func=cmd_process)
 
-    audit = sub.add_parser("audit", help="Mix audit (Milestone 4)")
+    audit = sub.add_parser("audit", help="Mix/master audit and proposed mix patch")
     audit.add_argument("session_dir")
     audit.set_defaults(func=cmd_audit)
 
