@@ -1,0 +1,8 @@
+// Milestone 3 stub: gen~ transient gate / envelope follower.
+// Real-time gating stays in native DSP. Zero AI in the sub-10 ms callback.
+// Hard quantization and auto-tune are intentionally absent.
+
+History gate(0.);
+
+in1 = in1;
+out1 = in1;

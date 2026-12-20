@@ -1,0 +1,14 @@
+sample_rate_hz: 48000
+bit_depth: 24
+channels: 1
+target_peak_dbfs_min: -18.0
+target_peak_dbfs_max: -12.0
+max_live_callback_latency_ms: 10.0
+profiles:
+  mv7_usb:
+    manual_mode: true
+    dsp_disabled: true
+    hpf_enabled: false
+  video_mic_ntg:
+    pad_db: -20
+    off_axis_recommended: true

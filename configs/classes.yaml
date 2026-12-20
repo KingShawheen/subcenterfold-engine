@@ -1,0 +1,13 @@
+confidence_threshold: 0.65
+fallback_mode: dry_passthrough_plus_envelope
+classes:
+  - kick
+  - snare
+  - inward_k
+  - hat_closed
+  - hat_open
+  - lip_roll
+  - click
+  - sub_hum
+  - melodic_vox
+  - vocal_fx
