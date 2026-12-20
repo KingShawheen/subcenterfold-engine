@@ -1,1 +1,1 @@
-"""DSP contracts. Real onset/F0, phase alignment, and audit land in later milestones."""
+"""DSP helpers. Onset/F0 tracking is post-take; phase alignment and audit land later."""

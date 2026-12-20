@@ -1,1 +1,1 @@
-"""MIDI file contract helpers. Audio-to-MIDI extraction lands in Milestone 2."""
+"""MIDI file helpers and multi-lane export for the post-take process lane."""
