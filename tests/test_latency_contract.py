@@ -6,6 +6,7 @@ from worker.cli import main
 from worker.config import load_classes, load_mix_targets, load_rig
 from worker.live_contract import (
     FORBIDDEN_CALLBACK_IMPORTS,
+    OSC_ADDRESSES,
     live_callback_uses_ai,
     max_live_callback_latency_ms,
 )
@@ -39,6 +40,9 @@ def test_m4l_live_sources_have_no_ai_imports(repo_root: Path) -> None:
         text = path.read_text(encoding="utf-8").lower()
         for banned in FORBIDDEN_CALLBACK_IMPORTS:
             assert banned not in text
+        for address in OSC_ADDRESSES:
+            if path.suffix == ".js":
+                assert address in path.read_text(encoding="utf-8")
 
 
 def test_cli_entrypoint_imports() -> None:

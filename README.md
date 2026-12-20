@@ -16,3 +16,4 @@ Keep un-quantized vocal takes front and center while reinforcing kicks, sub-bass
 2. Review `BEATBOX_ENGINE_SPEC.md` and `CONTRIBUTING.md`.
 3. Run `pytest` to verify baseline contracts before wiring live OSC/MIDI ports.
 4. After `record-prep`, run `python3 -m worker.cli process <session_dir>` to write stems, multi-lane MIDI, a dry passthrough mix, and `reports/process.json`.
+5. Review `m4l/README.md` for the Max for Live bridge sources and Live 12 build steps. `.amxd` / `.als` files are saved by Max and Live, not generated as placeholders.

@@ -1,8 +1,60 @@
-// Milestone 3 stub: gen~ transient gate / envelope follower.
-// Real-time gating stays in native DSP. Zero AI in the sub-10 ms callback.
-// Hard quantization and auto-tune are intentionally absent.
+// SUBCENTERFOLD transient_gate.gendsp
+// GenExpr for a Max gen~ codebox. Audio-rate gate + envelope follower.
+// This runs in the live DSP callback. Zero AI. Zero offline worker calls.
+// Dry input is always the hero on out1. No quantization. No pitch snap.
+//
+// in1  dry vocal
+// out1 dry hero (passthrough of in1)
+// out2 envelope follower (0..1)
+// out3 onset trigger (1-sample impulse, unquantized)
+// out4 gate (0 or 1, hysteresis)
+// out5 fast envelope (onset strength)
 
-History gate(0.);
+Param attack_ms(1.5);
+Param release_ms(70.);
+Param open_thresh(0.06);
+Param close_thresh(0.03);
+Param fast_ms(1.);
+Param slow_ms(22.);
+Param onset_ratio(2.4);
+Param onset_floor(0.04);
 
-in1 = in1;
-out1 = in1;
+History env(0.);
+History fast_env(0.);
+History slow_env(0.);
+History gate_state(0.);
+History prev_gate(0.);
+
+sr = samplerate;
+x = in1;
+rect = abs(x);
+
+attack_samps = max(mstosamps(attack_ms), 1.);
+release_samps = max(mstosamps(release_ms), 1.);
+fast_samps = max(mstosamps(fast_ms), 1.);
+slow_samps = max(mstosamps(slow_ms), 1.);
+
+atk = exp(-1. / attack_samps);
+rel = exp(-1. / release_samps);
+fast_c = exp(-1. / fast_samps);
+slow_c = exp(-1. / slow_samps);
+
+env = rect > env ? atk * env + (1. - atk) * rect : rel * env + (1. - rel) * rect;
+fast_env = rect > fast_env ? fast_c * fast_env + (1. - fast_c) * rect : rel * fast_env + (1. - rel) * rect;
+slow_env = slow_c * slow_env + (1. - slow_c) * rect;
+
+open_now = env >= open_thresh;
+close_now = env <= close_thresh;
+gate_state = gate_state > 0.5 ? (close_now ? 0. : 1.) : (open_now ? 1. : 0.);
+
+rising = (gate_state > 0.5) && (prev_gate <= 0.5);
+transient = (fast_env > slow_env * onset_ratio) && (fast_env >= onset_floor);
+onset = (rising && transient) ? 1. : 0.;
+prev_gate = gate_state;
+
+// Dry path stays the hero: never replace, mute, or delay the vocal.
+out1 = x;
+out2 = env;
+out3 = onset;
+out4 = gate_state;
+out5 = fast_env;
