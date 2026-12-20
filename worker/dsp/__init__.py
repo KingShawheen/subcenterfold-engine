@@ -1,1 +1,1 @@
-"""DSP helpers. Onset/F0 tracking is post-take; phase alignment and audit land later."""
+"""DSP helpers. Onset/F0, phase alignment, and mix audit run in the post-take lane."""

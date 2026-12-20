@@ -231,5 +231,6 @@ venv/
 runs/
 models/
 data/
+/reports/
 .DS_Store
 

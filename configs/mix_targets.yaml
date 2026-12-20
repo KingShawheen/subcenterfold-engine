@@ -1,5 +1,5 @@
-# Conservative Milestone 1 mix-audit targets.
-# Numeric loudness values are placeholders until Milestone 4 measurement.
+# Mix-audit targets for LUFS, true peak, crest, correlation, and plosives.
+# Critique writes reports/mix_targets.patch.json and never applies changes.
 integrated_lufs_target: -14.0
 integrated_lufs_tolerance: 1.0
 true_peak_dbtp_max: -1.0
