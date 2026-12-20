@@ -9,10 +9,10 @@ from pathlib import Path
 from worker.capture.watch_folder import ingest_wav, inspect_wav, write_manifest
 from worker.dsp.master_audit import audit_session
 from worker.loop.critique_diff import propose_mix_patch
-from worker.midi.exporter import export_session_midi
 from worker.ml.dataset_builder import import_dataset
 from worker.ml.train_classifier import train_classifier
 from worker.paths import ensure_derived_dirs
+from worker.process import process_session
 
 
 def _later(milestone: str, feature: str, fn, *args) -> int:
@@ -30,7 +30,7 @@ def cmd_record_prep(args: argparse.Namespace) -> int:
     layout = ensure_derived_dirs(session_dir)
     manifest = ingest_wav(wav_path, session_dir=session_dir, session_id=args.session_id)
     write_manifest(manifest, layout["reports"])
-    print(layout["reports"] / "session.json")
+    print("reports/session.json")
     return 0
 
 
@@ -41,15 +41,21 @@ def cmd_inspect(args: argparse.Namespace) -> int:
 
 
 def cmd_dataset_import(args: argparse.Namespace) -> int:
-    return _later("Milestone 2", "dataset import", import_dataset, Path(args.source), Path(args.dest))
+    manifest = import_dataset(Path(args.source), Path(args.dest))
+    print(manifest.name)
+    return 0
 
 
 def cmd_train(_args: argparse.Namespace) -> int:
-    return _later("Milestone 2", "train", train_classifier)
+    path = train_classifier()
+    print(path.name)
+    return 0
 
 
 def cmd_process(args: argparse.Namespace) -> int:
-    return _later("Milestone 2", "process", export_session_midi, Path(args.session_dir))
+    result = process_session(Path(args.session_dir))
+    print(result["midi"])
+    return 0
 
 
 def cmd_audit(args: argparse.Namespace) -> int:
@@ -84,10 +90,10 @@ def build_parser() -> argparse.ArgumentParser:
     dataset_import.add_argument("dest")
     dataset_import.set_defaults(func=cmd_dataset_import)
 
-    train = sub.add_parser("train", help="Train classifier (Milestone 2)")
+    train = sub.add_parser("train", help="Write local classifier calibration summary")
     train.set_defaults(func=cmd_train)
 
-    process = sub.add_parser("process", help="Post-take process (Milestone 2)")
+    process = sub.add_parser("process", help="Onset/F0, separation, gated multi-lane MIDI")
     process.add_argument("session_dir")
     process.set_defaults(func=cmd_process)
 
